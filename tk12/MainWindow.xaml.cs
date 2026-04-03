@@ -72,5 +72,20 @@ namespace tk12
                 MessageBox.Show($"Произошла ошибка: {ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
+
+        public double Calculate(double op1, double op2, string op)
+        {
+            switch (op)
+            {
+                case "+": return op1 + op2;
+                case "-": return op1 - op2;
+                case "*": return op1 * op2;
+                case "/":
+                    if (op2 == 0) throw new DivideByZeroException();
+                    return op1 / op2;
+                default: return 0;
+            }
+        }
+
     }
 }
